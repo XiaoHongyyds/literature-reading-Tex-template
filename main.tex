@@ -1,0 +1,375 @@
+%% =====================================================================
+%%  精读文献报告 · 主文件模板（v1.1）
+%%  ---------------------------------------------------------------------
+%%  编译：xelatex → bibtex → xelatex → xelatex（Linux 跑 ./build.sh，Windows 跑 build.ps1）
+%%  结构：起始页 → 目录 → 术语表/记号表 → 正文九节（内嵌 quotebox 原文对照） → 附录（参考文献）
+%%  规则来源：精读文献报告格式.md & Index.md
+%% =====================================================================
+\documentclass[11pt,a4paper]{ctexart}
+
+%% 页眉左侧标题：改成“〈论文简称〉 精读”
+\def\ReportHeader{某某论文 精读}
+
+\input{common.tex}
+\graphicspath{{figs/}}
+
+\begin{document}
+
+%% =====================================================================
+%% 模块 1：起始页 —— 论文标题 / Paper Title / 摘要中文 / Abstract /
+%%                  关键词 / Key Words / AI 一句话总结
+%% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.15cm}
+
+{\color{simnavy}\rule{\linewidth}{2.2pt}}\\[0.3cm]
+%% 1.1 论文标题（中文，准确达意）
+{\LARGE\bfseries \fillin{中文标题：准确概括论文核心工作}\par}
+\vspace{0.18cm}
+%% 1.2 Paper Title（英文，照抄原文）
+{\large\itshape \fillin{Paper Title Exactly As Published}\par}
+\vspace{0.18cm}
+{\normalsize\color{simgray}—— \fillin{期刊 年份（卷:页码）} 精读报告\par}
+\vspace{0.25cm}
+{\color{simnavy}\rule{\linewidth}{1pt}}
+
+%% 1.3–1.6 摘要与关键词（中英各一段；数字须与原文一致）
+\vspace{0.35cm}
+\begin{minipage}{0.96\linewidth}
+\footnotesize\raggedright
+\noindent\textbf{\color{simnavy}摘\quad 要}\quad
+\fillin{中文摘要 150–250 字：问题、方法、结果、意义各一句，数据与原文严格一致。}\par
+\vspace{0.16cm}
+\noindent\textbf{\color{simnavy}关键词}\quad
+\fillin{关键词 3–6 个，用顿号分隔}\par
+\vspace{0.28cm}
+\noindent\textbf{\color{simnavy}Abstract}\quad
+{\itshape\fillin{English abstract, verbatim from the paper.}}\par
+\vspace{0.16cm}
+\noindent\textbf{\color{simnavy}Key Words}\quad
+{\itshape\fillin{keyword; keyword; keyword}}\par
+\end{minipage}
+
+%% 1.7 AI 一句话总结（必须给出判断，不复述摘要）
+\vspace{0.32cm}
+\begin{minipage}{0.96\linewidth}
+\begin{aibox}
+\small \fillin{一句话说清：这篇论文把什么换成了什么，因此哪件事第一次成为可能。要求可被反驳，不复述摘要。}
+\end{aibox}
+\end{minipage}
+
+\vfill
+%% 论文元信息表
+{\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{12.0cm}@{}}
+\toprule
+作者 & \fillin{作者列表（原文拼写）}\\
+单位 & \fillin{第一单位；通讯单位}\\
+发表 & \fillin{\textit{期刊} \textbf{卷}, 页码（年份）}\\
+DOI & \fillin{10.xxxx/xxxxx}\\
+代码/数据 & \fillin{开源仓库与公共数据编号}\\
+\bottomrule
+\end{tabular}\par}
+\vspace{0.25cm}
+{\footnotesize\color{simgray}\today\par}
+\end{titlepage}
+
+%% =====================================================================
+%% 模块 2：目录
+%% =====================================================================
+\pagenumbering{roman}
+{\small\tableofcontents}
+\clearpage
+
+%% =====================================================================
+%% 模块 3：术语表与数学记号
+%%          正文与图示中专有名词统一用 \term{} / \enterm{} 同色标示。
+%% =====================================================================
+\section*{术语表}
+\addcontentsline{toc}{section}{术语表}
+\markboth{术语表}{术语表}
+
+\noindent\small
+术语按首次出现顺序排列；正文中的 \term{中文术语} 与 \enterm{English Term} 均采用深青色统一标示。
+\normalsize
+
+\begin{longtable}{@{}p{3.6cm}p{3.0cm}p{8.6cm}@{}}
+\toprule
+\textbf{原文} & \textbf{译名} & \textbf{解释（为什么重要）}\\
+\midrule
+\endhead
+\enterm{Example Term} & \term{示例术语} & \fillin{一句话说清它在本文中的确切所指；有歧义时给出本文采用的定义}\\
+\bottomrule
+\end{longtable}
+
+\section*{数学记号}
+\addcontentsline{toc}{section}{数学记号}
+\markboth{数学记号}{数学记号}
+
+\begin{longtable}{@{}p{3.4cm}p{11.8cm}@{}}
+\toprule
+\textbf{记号} & \textbf{含义}\\
+\midrule
+\endhead
+$x, y$ & \fillin{公式中出现的每个符号均需在此定义，并注明单位}\\
+\bottomrule
+\end{longtable}
+
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\clearpage
+\pagenumbering{arabic}
+
+%% =====================================================================
+%% 模块 4.1：论文速览 —— 问题 / 想法 / 模型 / 结果 / 意义 / 代价
+%% =====================================================================
+\section{论文速览}\label{sec:overview}
+
+\begin{table}[H]
+\centering\small
+\caption{论文核心结论一览（数字均取自原文与主图）}
+\label{tab:overview}
+\begin{tabular}{@{}p{2.5cm}p{12.7cm}@{}}
+\toprule
+要回答的问题 & \fillin{一句话写出它面对的真问题，包含限制条件（数据/仪器/任务形态）}\\
+\midrule
+核心想法 & \fillin{把 A 换成了 B：全文最可复用的一句}\\
+\midrule
+模型/方法 & \fillin{规模、结构、关键设计各给具体数字}\\
+\midrule
+主要结果 & \fillin{三到四个带单位的数字，标明对比对象}\\
+\midrule
+意义 & \fillin{它让什么变得可能；避免空泛的“具有重要意义”}\\
+\midrule
+代价 & \fillin{算力、数据、适用范围上的硬约束}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{takebox}[三分钟版]
+\begin{enumerate}
+\item \textbf{问题}：\fillin{……}
+\item \textbf{想法}：\fillin{……}
+\item \textbf{模型}：\fillin{……}
+\item \textbf{结果}：\fillin{……}
+\end{enumerate}
+\end{takebox}
+
+%% =====================================================================
+%% 模块 4.2：拟解决的问题和已有基础（对应 Introduction）
+%% =====================================================================
+\section{拟解决的问题与已有基础}\label{sec:problem}
+
+\subsection{问题的来龙去脉}
+\fillin{先给量级（多少数据/多少任务/多少误差），再给痛点。让读者认同“这里确实缺一块”。}
+
+\subsection{已有方法的瓶颈}
+\begin{enumerate}
+\item \textbf{\fillin{瓶颈一}}：\fillin{它解决了什么，又在哪一步必然失效；给出失效边界。}
+\item \textbf{\fillin{瓶颈二}}：\fillin{写清“为什么必然不好”，而不是只说“效果不好”。}
+\end{enumerate}
+
+\subsection{问题的形式化}
+\fillin{将自然语言问题转化为可计算/可检验的输入、输出与约束条件。}
+
+\begin{quotebox}[原文对照 · Introduction]
+\fillin{粘贴与本节论述直接对应的英文原文关键段落，便于汇报时核对原话与术语。}
+\end{quotebox}
+
+%% =====================================================================
+%% 模块 4.3：创新点
+%% =====================================================================
+\section{论文创新点}\label{sec:novelty}
+
+\begin{table}[H]
+\centering\small
+\caption{与既往做法的逐环节对照}
+\label{tab:novelty}
+\begin{tabular}{@{}p{2.4cm}p{5.2cm}p{7.4cm}@{}}
+\toprule
+环节 & 既往做法 & 本文做法及\textbf{理由}\\
+\midrule
+数据 & \fillin{……} & \fillin{……；理由是……}\\
+\midrule
+方法/算法 & \fillin{……} & \fillin{……}\\
+\midrule
+验证/应用 & \fillin{……} & \fillin{……}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fillin{一句话概括这张表：本文真正新增的支点在哪里。}
+
+%% =====================================================================
+%% 模块 4.4：流程图（TikZ 自绘）
+%% =====================================================================
+\section{流程图（本报告自绘）}\label{sec:flow}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, node distance=6mm,
+  box/.style={draw=simnavy!60,fill=simnavy!4,rounded corners=2pt,
+              align=center,inner sep=4pt,text width=3.2cm},
+  pbox/.style={draw=simdeep!70,fill=simdeep!8,rounded corners=2pt,
+               align=center,inner sep=4pt,text width=3.2cm},
+  arr/.style={-{Latex[length=2mm]},thick,draw=simnavy!70}]
+\node[box]  (data) {\fillin{数据来源}\\ \fillin{规模}};
+\node[box,below=of data] (qc) {\fillin{筛选 / 预处理}\\ \fillin{判据}};
+\node[pbox,below=of qc]  (model) {\fillin{核心算法 / 模型}\\ \fillin{关键设计}};
+\node[pbox,right=1.2cm of model] (emb) {\fillin{输出 / 表示}\\ \fillin{关键产物}};
+\node[box,above=of emb]  (down) {\fillin{下游验证 / 应用}\\ \fillin{实验结论}};
+\draw[arr] (data)--(qc); \draw[arr] (qc)--(model);
+\draw[arr] (model)--(emb); \draw[arr] (emb)--(down);
+\end{tikzpicture}
+\caption{\fillin{完整流程（本报告自绘）。颜色语义：藏蓝＝数据与验证，深青＝核心算法与产物。}}
+\label{fig:flow}
+\end{figure}
+
+\fillin{看图说话：哪一步决定上限、哪一步可以替换、哪一步是本文真正新增的。}
+
+%% =====================================================================
+%% 模块 4.5：详细的数学推导和手算过程
+%% =====================================================================
+\section{数学推导与手算过程}\label{sec:math}
+
+%% 写法固定为四段：定义 → 代数来源 → 手算验证 → 物理/统计含义。
+\subsection{核心数学定义}\label{sec:core-math}
+\fillin{先说不这么做的坏处（反例），再给出精确定义。}
+
+\begin{equation}
+\fillinm{\text{核心公式}}
+\label{eq:core}
+\end{equation}
+
+\begin{mathbox}[推导里的关键一步]
+\fillin{把式 \eqref{eq:core} 展开到可手算的程度：用到的恒等式、抵消项、量级含义。}
+\end{mathbox}
+
+\subsubsection{手算验证}
+\fillin{取具体数字逐项列表，给出可被计算器复核的标量结果；若为示意重建数据，须显式声明。}
+
+\begin{warnbox}[最容易踩的坑]
+\fillin{量级失衡、容差设定、符号约定……写清“照抄公式会怎样”。}
+\end{warnbox}
+
+\begin{quotebox}[原文对照 · Methods]
+\fillin{粘贴与本节数学定义直接对应的英文原文段落。}
+\end{quotebox}
+
+%% =====================================================================
+%% 模块 4.6：实现过程、代码和（或）伪代码
+%% =====================================================================
+\section{实现过程与伪代码}\label{sec:impl}
+
+\subsection{数据与实验管线}
+\begin{table}[H]
+\centering\small
+\caption{数据/实验管线的每一步与判据}
+\label{tab:pipeline}
+\begin{tabular}{@{}p{1.1cm}p{5.3cm}p{8.6cm}@{}}
+\toprule
+步骤 & 做什么 & 关键数字与判据\\
+\midrule
+1 & \fillin{……} & \fillin{……}\\
+2 & \fillin{……} & \fillin{……}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{关键实现（代码 / 伪代码）}
+\begin{codebox}[伪代码：\fillin{核心算法名}]
+\begin{lstlisting}[style=py]
+def pipeline(x):
+    """一句话说明这段在整条链里的位置。"""
+    h = preprocess(x)      # 预处理与单位/容差约定
+    y = core_step(h)       # 核心算法逻辑
+    return y
+\end{lstlisting}
+\end{codebox}
+
+\fillin{实现里最容易被忽略、又最影响复现的一句话（阈值、软件版本、切分方式）。}
+
+%% =====================================================================
+%% 模块 4.7：结果和讨论
+%% =====================================================================
+\section{结果与讨论}\label{sec:results}
+
+\begin{table}[H]
+\centering\small
+\caption{关键结果与基线比较}
+\label{tab:results}
+\begin{tabular}{@{}p{3.0cm}p{5.0cm}p{7.0cm}@{}}
+\toprule
+任务/实验 & 指标 & 与基线/对照的比较\\
+\midrule
+\fillin{任务一} & \fillin{指标} & \fillin{本文数字；对照数字；测试条件}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\fillin{先讲反直觉的结果（如果有），再讲符合预期的结果。每个数字给出对比对象与测试条件。}
+
+\subsection{作者自己的讨论}\label{sec:discussion}
+\fillin{把原文 Discussion 的核心主张翻译成可检验的说法，与第 \ref{sec:limits} 节本报告的独立判断区分开。}
+
+\begin{quotebox}[原文对照 · Results / Discussion]
+\fillin{粘贴与本节核心结果或讨论对应的英文原文段落。}
+\end{quotebox}
+
+%% =====================================================================
+%% 模块 4.8：逐图片解析和精读
+%% =====================================================================
+\section{图片逐张精读}\label{sec:figs}
+
+%% 每张图固定四问：画了什么 / 为什么这么画 / 怎么读 / 容易读错。
+\subsection{图 1：\fillin{这张图回答什么问题}}
+
+\begin{figure}[H]
+\centering
+\figplaceholder{在此插入 \texttt{figs/fig1.png}（原图）}
+\caption{\fillin{原文 Fig.\,1（原图）。a，……；b，……}}
+\label{fig:f1}
+\end{figure}
+
+\figpoint{画了什么。}{\fillin{只描述可见元素，不下结论。}}
+\figpoint{为什么这么画。}{\fillin{作者想说服读者的哪一步？}}
+\figpoint{怎么读。}{\fillin{先看坐标轴/颜色/对照，再看关键差异，给出可复核读数。}}
+\figpoint{容易读错。}{\fillin{坐标是否对数、误差棒含义、批次效应或采样偏差……}}
+
+%% =====================================================================
+%% 模块 4.9：边界、不足、可改进的地方
+%% =====================================================================
+\section{边界、不足与可改进}\label{sec:limits}
+
+\subsection{机制上为什么有效}
+\fillin{把“效果好”翻译成“哪个物理/化学/统计约束被满足了”。}
+
+\subsection{边界与不足}
+\begin{enumerate}
+\item \textbf{\fillin{边界一（作者自述）}}：\fillin{在什么条件下结论不成立。}
+\item \textbf{\fillin{边界二（本报告判断）}}：\fillin{作者未提、但由前文推导或实验设计可看出的限制。}
+\end{enumerate}
+
+\subsection{可改进的地方}
+\begin{itemize}
+\item \fillin{改进一：说清“换掉什么、预期涨什么指标”。}
+\item \fillin{改进二：……}
+\end{itemize}
+
+%% =====================================================================
+%% 附录：参考文献（BibTeX 交叉引用，GB/T 7714-2025 格式）
+%% =====================================================================
+\clearpage
+\appendix
+\section{参考文献}\label{app:refs}
+\markboth{参考文献}{参考文献}
+
+著录格式遵循 GB/T 7714-2025（著者—序号制）：带 DOI 的条目自动生成 doi 链接，预印本与在线资源给出 URL 链接。
+
+\renewcommand{\bibsection}{\relax}
+\bibliography{refs}
+
+\end{document}

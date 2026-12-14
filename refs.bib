@@ -1,0 +1,96 @@
+%% =====================================================================
+%%  refs.bib —— 精读报告的参考文献库
+%%  ---------------------------------------------------------------------
+%%  正文用 \cite{key} 引用；附录 B 由 bibtex 自动排版，样式
+%%  gbt7714-numerical（GB/T 7714 著者—序号制，见 common.tex）。
+%%  字段约定（满足格式规范里“有链接的文献必须给链接”）：
+%%    期刊/会议：author, title, journal/booktitle, year, volume, number,
+%%               pages, doi（有 DOI 必填，排版时自动生成 doi 链接）
+%%    预印本  ：misc 条目 + eprint/archivePrefix，或 url + year
+%%    在线资源：misc 条目 + url + urldate（软件、数据集、网页均属此类）
+%%    注意    ：DOI 只写裸号（10.1038/xxx），不要带 https:// 前缀。
+%%  提示：本文件里不要出现“at 符号 + 条目类型”的连续写法（注释里也不行），
+%%        bibtex 会把注释中的它误当成条目起始。
+%% =====================================================================
+
+%% ------------------------- 被精读的论文本身 -------------------------
+@article{bushuiev2026dreams,
+  author  = {Bushuiev, Roman and Bushuiev, Anton and Samusevich, Raman and Brungs, Corinna and Sivic, Josef and Pluskal, Tom{\'a}{\v{s}}},
+  title   = {Self-supervised learning of molecular representations from millions of tandem mass spectra using {DreaMS}},
+  journal = {Nature Biotechnology},
+  year    = {2026},
+  volume  = {44},
+  pages   = {630--640},
+  doi     = {10.1038/s41587-025-02663-3},
+}
+
+%% --------------------------- 会议 / 期刊 ----------------------------
+@inproceedings{vaswani2017attention,
+  author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title     = {Attention is all you need},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {30},
+  pages     = {5998--6008},
+  year      = {2017},
+  publisher = {Curran Associates},
+  url       = {https://arxiv.org/abs/1706.03762},
+}
+
+@inproceedings{devlin2019bert,
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  title     = {{BERT}: Pre-training of deep bidirectional transformers for language understanding},
+  booktitle = {Proceedings of the 2019 Conference of the North {A}merican Chapter of the Association for Computational Linguistics},
+  pages     = {4171--4186},
+  year      = {2019},
+  doi       = {10.18653/v1/N19-1423},
+}
+
+%% --------------------- 预印本（无 DOI，给 arXiv 链接） --------------
+@misc{alain2016understanding,
+  author        = {Alain, Guillaume and Bengio, Yoshua},
+  title         = {Understanding intermediate layers using linear classifier probes},
+  year          = {2016},
+  eprint        = {1610.01644},
+  archivePrefix = {arXiv},
+  primaryClass  = {stat.ML},
+  url           = {https://arxiv.org/abs/1610.01644},
+}
+
+@misc{xu2020semi,
+  author        = {Xu, Lei Li and R{\"o}st, Hannes L.},
+  title         = {Peak detection for data independent acquisition mass spectrometry data using semi-supervised convolutional transformers},
+  year          = {2020},
+  eprint        = {2010.13841},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2010.13841},
+}
+
+%% --------------------- 在线资源 / 软件 / 数据集 ---------------------
+@misc{dreams2026code,
+  author  = {{PluskaLab}},
+  title   = {{DreaMS}: Deep Representations Empowering the Annotation of Mass Spectra},
+  year    = {2026},
+  url     = {https://github.com/pluskal-lab/DreaMS},
+  urldate = {2026-11-24},
+  note    = {源代码仓库},
+}
+
+@misc{dreams2026atlas,
+  author  = {Bushuiev, Roman and Pluskal, Tom{\'a}{\v{s}}},
+  title   = {{DreaMS} {Atlas}: a molecular network of 201 million tandem mass spectra},
+  year    = {2026},
+  url     = {https://dreams-atlas.eu},
+  urldate = {2026-11-24},
+  note    = {交互式分子网络资源},
+}
+
+%% ------------------------- 标准 / 规范 -----------------------------
+@misc{gbt7714,
+  author       = {{国家市场监督管理总局} and {国家标准化管理委员会}},
+  title        = {信息与文献\quad 参考文献著录规则},
+  howpublished = {GB/T 7714---2025},
+  year         = {2025},
+  note         = {中华人民共和国国家标准},
+  url          = {https://openstd.samr.gov.cn/},
+  urldate      = {2026-11-24},
+}

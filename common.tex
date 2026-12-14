@@ -1,0 +1,275 @@
+%% =====================================================================
+%%  common.tex —— 精读文献报告 · 共享导言区
+%%  ---------------------------------------------------------------------
+%%  用法（主文件，必须 XeLaTeX 编译）：
+%%      \documentclass[11pt,a4paper]{ctexart}
+%%      \def\ReportHeader{某某论文 精读}     % 页眉左侧文字，可省
+%%      \input{common.tex}                  % 或 \input{../../tex template/common.tex}
+%%      \graphicspath{{figs/}}
+%%      \begin{document} ... \end{document}
+%%
+%%  依赖：TeX Live 2024/2025（ctex / tcolorbox / tikz / gbt7714 / listings / xurl），
+%%        中文字体 SimSun / SimHei / KaiTi（Linux 自动回退 AR PL UKai CN），
+%%        西文字体 Times New Roman / Courier New。
+%%  版式：A4，左右 2.3cm，上下 2.4cm，页眉 22pt，页脚 30pt。
+%%  配色：严格保持 色卡.png / 色卡.pptx 的 8 个色块不动。
+%% =====================================================================
+\ProvidesFile{common.tex}[2026/12/04 v1.1 精读文献报告共享导言区]
+
+%% ---------------------------------------------------------------------
+%% 0. 页面与字体
+%% ---------------------------------------------------------------------
+\usepackage{geometry}
+\geometry{a4paper,left=2.3cm,right=2.3cm,top=2.4cm,bottom=2.4cm,
+  headheight=22pt,headsep=25pt,footskip=30pt}
+
+\usepackage{fontspec}
+%% 西文正文字体：Times New Roman；等宽（代码）：Courier New
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{}
+%% 中文：正文宋体、加粗黑体、斜体（\emph 中文）楷体（按平台免检索回退，零 mktextfm 延迟）
+\ExplSyntaxOn
+\sys_if_platform_windows:TF
+  {
+    \IfFontExistsTF{SimSun}{
+      \setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei]
+    }{}
+  }
+  {
+    \IfFontExistsTF{SimSun}{
+      \IfFontExistsTF{AR~PL~UKai~CN}{
+        \setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont={AR~PL~UKai~CN},BoldItalicFont=SimHei]
+      }{
+        \setCJKmainfont{SimSun}[BoldFont=SimHei,AutoFakeSlant=0.18,BoldItalicFont=SimHei]
+      }
+    }{}
+  }
+\ExplSyntaxOff
+
+%% ---------------------------------------------------------------------
+%% 1. 数学
+%% ---------------------------------------------------------------------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+\usepackage{mathtools}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\inner}[2]{\langle #1,\, #2\rangle}
+
+%% ---------------------------------------------------------------------
+%% 2. 图表与表格
+%% ---------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[labelsep=quad,font=small]{caption}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.18}
+
+%% ---------------------------------------------------------------------
+%% 3. 颜色（色卡 8 色严格不动 + 派生中性灰）
+%% ---------------------------------------------------------------------
+%% 注意：刻意不加载 [table] 选项（避免 colortbl 导致 p 列首行下沉）。
+\usepackage{xcolor}
+\definecolor{simteal}  {HTML}{4BA38F}  % 青绿
+\definecolor{simdeep}  {HTML}{00838F}  % 深青
+\definecolor{simink}   {HTML}{0A2227}  % 墨青（正文黑）
+\definecolor{simcream} {HTML}{FAE8CD}  % 米色
+\definecolor{simtan}   {HTML}{BB9C5D}  % 棕金
+\definecolor{simorange}{HTML}{D9752B}  % 橙（强调 / 警示）
+\definecolor{simnavy}  {HTML}{0B1766}  % 藏蓝（主色）
+\definecolor{simcyan}  {HTML}{00CAEB}  % 亮青
+\colorlet{simgray}{simink!55}          % 派生中性灰（页眉页脚、辅助标注）
+
+%% ---------------------------------------------------------------------
+%% 4. 版式盒子（tcolorbox）
+%%    语义：takebox=结论/小结，quotebox=原文段落对照，tsbox=译文对照，
+%%          mathbox=推导注解，sample=举例，warnbox=易错点，
+%%          aibox=AI 一句话总结，codebox=代码/伪代码
+%% ---------------------------------------------------------------------
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric}
+
+\tcbset{
+  reportbox/.style={
+    enhanced, breakable, boxrule=0pt, arc=2pt,
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    toptitle=1pt, bottomtitle=1pt,
+    fonttitle=\bfseries\small,
+    separator sign none,
+    before skip=8pt, after skip=8pt,
+  },
+}
+
+%% 结论 / 小结
+\newtcolorbox{takebox}[1][小结]{reportbox,
+  colback=simcream!55, colframe=simnavy,
+  colbacktitle=simnavy, coltitle=white,
+  borderline west={3pt}{0pt}{simnavy},
+  title={#1}}
+
+%% 原文段落对照（替代全文翻译：将报告对应论述的英文原文贴在下方）
+\newtcolorbox{quotebox}[1][原文对照]{reportbox,
+  colback=simdeep!6, colframe=simdeep,
+  colbacktitle=simdeep, coltitle=white,
+  borderline west={3pt}{0pt}{simdeep},
+  fontupper=\small\sloppy,
+  title={#1}}
+
+%% 译文 / 摘要对照（保留兼容）
+\newtcolorbox{tsbox}[1][译文]{reportbox,
+  colback=simdeep!6, colframe=simdeep,
+  colbacktitle=simdeep, coltitle=white,
+  borderline west={3pt}{0pt}{simdeep},
+  title={#1}}
+
+%% 数学推导注解
+\newtcolorbox{mathbox}[1][推导注解]{reportbox,
+  colback=simcream!45, colframe=simtan,
+  colbacktitle=simtan, coltitle=white,
+  borderline west={3pt}{0pt}{simtan},
+  title={#1}}
+
+%% 举例
+\newtcolorbox{sample}[1][举例]{reportbox,
+  colback=simcyan!12, colframe=simteal,
+  colbacktitle=simteal, coltitle=white,
+  borderline west={3pt}{0pt}{simteal},
+  title={#1}}
+
+%% 易错点 / 警示
+\newtcolorbox{warnbox}[1][易错点]{reportbox,
+  colback=simorange!7, colframe=simorange,
+  colbacktitle=simorange, coltitle=white,
+  borderline west={3pt}{0pt}{simorange},
+  title={#1}}
+
+%% AI 总结（封面用，深底白字）
+\newtcolorbox{aibox}[1][AI 一句话总结]{enhanced, breakable,
+  boxrule=0pt, arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt,
+  colback=simnavy, colframe=simnavy, coltext=white,
+  fontupper=\bfseries, fonttitle=\bfseries\small,
+  colbacktitle=simcyan, coltitle=simink,
+  before skip=9pt, after skip=9pt, title={#1}}
+
+%% 代码 / 伪代码
+\newtcolorbox{codebox}[1][代码]{enhanced, breakable,
+  boxrule=0pt, arc=2pt, left=4pt, right=4pt, top=3pt, bottom=3pt,
+  colback=simink!3, colframe=simink!25,
+  colbacktitle=simink!88, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+  before skip=9pt, after skip=9pt}
+
+%% ---------------------------------------------------------------------
+%% 5. 页眉页脚
+%% ---------------------------------------------------------------------
+\usepackage{fancyhdr}
+\providecommand{\ReportHeader}{精读文献报告}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{simgray}\ReportHeader}
+\fancyhead[R]{\small\color{simgray}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{simgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{simnavy!35}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\color{simgray}\thepage}}
+
+%% ---------------------------------------------------------------------
+%% 6. 标题层级（章节居中、加粗、墨青；每个 \section 自动换页并清空浮动体）
+%%    注意：ctexart 会忽略 section/break，故用 cmd/section/before 钩子强制换页；
+%%    个别文档（如 index.tex）如需关闭，可设 \SectionClearPagefalse。
+%% ---------------------------------------------------------------------
+\newif\ifSectionClearPage\SectionClearPagetrue
+\AddToHook{cmd/section/before}{\ifSectionClearPage\clearpage\fi}
+
+\ctexset{
+  section/format       = {\centering\Large\bfseries\color{simink}},
+  section/aftername    = {\quad},
+  section/beforeskip   = {18pt plus 3pt minus 2pt},
+  section/afterskip    = {10pt plus 2pt minus 2pt},
+  subsection/format    = {\large\bfseries\color{simink}},
+  subsection/beforeskip= {14pt plus 2pt minus 2pt},
+  subsection/afterskip = {8pt plus 1pt},
+  subsubsection/format = {\normalsize\bfseries\color{simink!85}},
+  subsubsection/beforeskip = {11pt plus 1pt minus 1pt},
+  subsubsection/afterskip  = {6pt},
+  paragraph/format     = {\normalsize\bfseries\color{simink!85}},
+}
+
+%% ---------------------------------------------------------------------
+%% 7. 目录 / 列表 / 引用 / 超链接
+%% ---------------------------------------------------------------------
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\hfill\Large\bfseries\color{simink}}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{16pt}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsubsecfont}{\small}
+
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=3pt, parsep=0pt, leftmargin=2.2em}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{gbt7714}
+\bibliographystyle{gbt7714-numerical}
+\usepackage{xurl}
+
+\usepackage[colorlinks=true,linkcolor=simnavy,citecolor=simdeep,urlcolor=simdeep,
+  bookmarksnumbered=true,bookmarksopen=true,pdfstartview=FitH]{hyperref}
+\hypersetup{pdftitle={\ReportHeader}}
+
+%% ---------------------------------------------------------------------
+%% 8. 代码排版（listings + Courier New）
+%% ---------------------------------------------------------------------
+\usepackage{listings}
+\lstdefinestyle{py}{
+  language=Python, basicstyle=\ttfamily\small,
+  keywordstyle=\color{simnavy}\bfseries, commentstyle=\color{simdeep!80},
+  stringstyle=\color{simorange!85!black}, numberstyle=\tiny\color{simgray},
+  numbers=left, numbersep=8pt, xleftmargin=1.6em, frame=none, breaklines=true,
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  tabsize=2, aboveskip=4pt, belowskip=4pt,
+}
+\lstdefinestyle{pseudo}{
+  language=, basicstyle=\ttfamily\small,
+  keywordstyle=\color{simnavy}\bfseries, commentstyle=\color{simdeep!80},
+  numbers=left, numberstyle=\tiny\color{simgray}, numbersep=8pt, xleftmargin=1.6em,
+  frame=none, breaklines=true, columns=fullflexible, keepspaces=true,
+  aboveskip=4pt, belowskip=4pt,
+}
+\lstset{style=py}
+
+%% ---------------------------------------------------------------------
+%% 9. 常用宏（正文反复使用的记号，统一在此定义）
+%% ---------------------------------------------------------------------
+\newcommand{\mz}{\textit{m/z}}                            % 质荷比斜体缩写
+\newcommand{\term}[1]{\textcolor{simdeep}{\textbf{#1}}}   % 术语（中文）
+\newcommand{\enterm}[1]{\textcolor{simdeep}{\textit{#1}}} % 术语（原文）
+\newcommand{\key}[1]{\textbf{\color{simnavy}#1}}          % 关键判断
+\newcommand{\figpoint}[2]{\par\noindent\textbf{\textcolor{simdeep}{#1}}#2\par}
+%% 待填占位。\leavevmode 避免在 p{..} 表格单元格首行触发换位。
+\newcommand{\fillin}[1]{\leavevmode{\color{simorange!85!black}\textit{〈#1〉}}}
+\newcommand{\fillinm}[1]{{\color{simorange!85!black}\langle #1\rangle}}
+\newcommand{\figplaceholder}[2][0.9\linewidth]{%
+  \begin{tikzpicture}
+    \node[draw=simdeep!45, dashed, rounded corners=2pt, fill=simdeep!3,
+          minimum width=#1, minimum height=4.6cm, align=center,
+          font=\small, text=simdeep] {#2};
+  \end{tikzpicture}}
+\endinput

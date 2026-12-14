@@ -1,0 +1,81 @@
+%% =====================================================================
+%%  index_template.tex —— 精读文献阅读卡总索引模板
+%%  ---------------------------------------------------------------------
+%%  编译：xelatex index_template.tex（运行两遍以生成超链接与页码）
+%%  用法：每完成一篇文献精读报告，在下方“文献索引总表”与“文献阅读卡”中
+%%        各追加一条记录；每张阅读卡自动通过 \newpage 独占一页。
+%% =====================================================================
+\documentclass[11pt,a4paper]{ctexart}
+
+\def\ReportHeader{精读文献阅读卡索引}
+\input{common.tex}
+
+%% 索引页首页需将标题横幅与“文献索引总表”合排同页，关闭通用 section 自动换页
+\SectionClearPagefalse
+
+%% 文献阅读卡盒子（沿用模板色卡：simnavy + simcream + simdeep；每篇独立成页）
+\newif\iffirstreadcard\firstreadcardtrue
+\newtcolorbox{readcard}[2][]{enhanced, breakable,
+  before={\iffirstreadcard\global\firstreadcardfalse\else\newpage\fi},
+  boxrule=0.6pt, arc=3pt,
+  colback=simcream!28, colframe=simnavy!75,
+  colbacktitle=simnavy, coltitle=white,
+  fonttitle=\bfseries\normalsize,
+  borderline west={3.5pt}{0pt}{simdeep},
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=10pt, after skip=12pt,
+  title={#2}, #1}
+
+\newcommand{\cardfield}[2]{\par\noindent\textbf{\color{simnavy}#1：}#2\par\vspace{2pt}}
+
+\begin{document}
+
+\begin{center}
+  {\color{simnavy}\rule{\linewidth}{2pt}}\\[0.35cm]
+  {\LARGE\bfseries\color{simink} 精读文献阅读卡索引\par}
+  \vspace{0.15cm}
+  {\small\color{simgray} 持续更新 $\cdot$ 收录已精读文献的摘要、方法、结论与本地/DOI 快捷索引 $\cdot$ 更新日期：\today\par}
+  \vspace{0.25cm}
+  {\color{simnavy}\rule{\linewidth}{0.8pt}}
+\end{center}
+
+\vspace{0.2cm}
+
+%% =====================================================================
+%% 一、已读文献速查总表
+%% =====================================================================
+\section*{文献索引总表}
+\addcontentsline{toc}{section}{文献索引总表}
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}L{0.8cm}L{1.8cm}L{2.0cm}L{3.4cm}L{3.5cm}L{3.1cm}@{}}
+\toprule
+\textbf{编号} & \textbf{精读日期} & \textbf{简称} & \textbf{期刊与年份} & \textbf{主题领域} & \textbf{本地快捷索引}\\
+\midrule
+01 & 2026-01-01 & \term{PaperShort} & \textit{Nature} 2026 & \fillin{研究主题标签} & \href{run:source/Author2026_Nature_Title.pdf}{原文} $\mid$ \href{run:output/26.01.01_PaperShort_精读报告.pdf}{精读报告}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% =====================================================================
+%% 二、逐篇文献阅读卡（每篇论文独立成页）
+%% =====================================================================
+\newpage
+\section*{文献阅读卡}
+\addcontentsline{toc}{section}{文献阅读卡}
+
+%% ------------------------- 阅读卡 01 -------------------------
+\begin{readcard}{[01] PaperShort：\fillin{中文标题简述}}
+\cardfield{英文标题}{\textit{\fillin{Full English Paper Title}}}
+\cardfield{文献出处}{\fillin{First Author, ..., Corresponding Author*. \textit{Journal Name} \textbf{Vol}, Pages (Year).} DOI: \href{https://doi.org/10.xxxx/xxxxx}{10.xxxx/xxxxx}}
+\cardfield{本地索引}{\href{run:source/Author2026_Nature_Title.pdf}{原文 PDF} \quad $\mid$ \quad \href{run:output/26.01.01_PaperShort_精读报告.pdf}{精读报告 PDF}}
+\vspace{2pt}{\color{simnavy!25}\hrule}\vspace{4pt}
+\cardfield{摘要}{\fillin{2--3 句话概括研究痛点、核心方法与主要突破。}}
+\cardfield{核心方法}{\fillin{列出 2--3 个最关键的方法学创新、实验设计或模型要点。}}
+\cardfield{主要结论}{\fillin{列出带原文核心数据的 2--3 条量化结论。}}
+\cardfield{精读启示}{\fillin{提炼工程/科研借鉴点及局限性。}}
+\end{readcard}
+
+\end{document}
